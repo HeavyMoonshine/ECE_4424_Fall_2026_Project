@@ -14,8 +14,14 @@ from sklearn.metrics import (
     average_precision_score,
 )
 
-from model import BaselineCNN
 from preprocess import process_target_with_flare
+
+import sys
+from pathlib import Path
+
+root_dir = Path(__file__).resolve().parent.parent
+sys.path.append(str(root_dir))
+from baseline.model import BaselineCNN
 
 
 DATA_DIR = "data/processed"

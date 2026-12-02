@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "amplitude": 0.005,
+  "rise_time_days": 0.01,
+  "decay_time_days": 0.05,
+  "threshold": 0.5,
+  "n_test": 30
+}

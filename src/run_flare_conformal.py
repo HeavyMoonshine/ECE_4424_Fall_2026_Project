@@ -4,7 +4,13 @@ import numpy as np
 import pandas as pd
 import torch
 
+import sys
+from pathlib import Path
+
+root_dir = Path(__file__).resolve().parent.parent
+sys.path.append(str(root_dir))
 from baseline.model import BaselineCNN
+
 from conformal.prediction import calibrate, prediction_sets, evaluate
 
 
