@@ -1,0 +1,69 @@
+{
+  "description": "Synthetic flare-shaped stress on downloaded Kepler light curves; not astrophysically calibrated",
+  "seed": 20261202,
+  "trials": 10,
+  "rate_per_approx_observed_day": 0.1,
+  "event_count_rule": "round(rate * exposure), at least one; uniformly sampled across union of observed intervals",
+  "rise_days": 0.01,
+  "decay_days": 0.05,
+  "conditions": {
+    "single_post": [
+      0.005,
+      "single",
+      "post"
+    ],
+    "frequent_mild_post": [
+      0.005,
+      "frequent",
+      "post"
+    ],
+    "frequent_strong_post": [
+      0.02,
+      "frequent",
+      "post"
+    ],
+    "frequent_strong_pre": [
+      0.02,
+      "frequent",
+      "pre"
+    ]
+  },
+  "thresholds": {
+    "0.05": 0.7865262031555176,
+    "0.1": 0.688296377658844,
+    "0.2": 0.5049344897270203
+  },
+  "original_input_hashes": {
+    "results/baseline/baseline_cnn.pt": "a5808336f7687a4a8d549f2971d4b229ceb11958d37b19607c4d26d6bd47233a",
+    "results/original_v1/dataset_snapshot/X_cal.npy": "3f763c38cac5bfedcda6610f8b8d614ade43cf033c592fc22f1ef8bc0c2f428d",
+    "results/original_v1/dataset_snapshot/y_cal.npy": "3852eefc2ff0dc9e8fc33cf5fb40867983ae4c28eb422d06c54bcb7c789cad70",
+    "results/original_v1/dataset_snapshot/X_test.npy": "7403f17a6da717a777b577da690a9aa49f1918860b7f31810f827834b6dff768",
+    "results/original_v1/dataset_snapshot/y_test.npy": "a38f0af35bd918c51e6885d83a868baaf57a3541405c1b7a37eac8274f886320"
+  },
+  "legacy_reconstruction_rmse": 0.0,
+  "code_sha256": {
+    "src\\run_flare_robustness.py": "629b068678247d3ae5aab0c194d4096be23ef326ad7067fc105f25886ec28384",
+    "src\\preprocess.py": "c0968bfe9be0aa0ecf70943492843eedca63ee7bcb9c388e44fb1c67c690befe",
+    "src\\flare_noise.py": "0fa242574ee4f3da3c79589000393d05c98d126b274fd548742b1f29991d74de",
+    "conformal\\prediction.py": "f3e65358b33236fed9107d51b0d992dd5230e47b30e01b0568b4b5009c18c444",
+    "baseline\\model.py": "9ea009edcd49f042c106597e2def4b1935f7f01af3453c2598cf2d75515c4ee8"
+  },
+  "notes": [
+    "Same 30 candidates from 29 stars in each trial; trials are not independent test sets.",
+    "One event schedule per star and trial; nested events and matched amplitudes across paired conditions.",
+    "Pre/post injection differs in preprocessing stage and median flux normalization reference.",
+    "Point-sampled analytic template, not integrated over cadence; overlap permitted.",
+    "Flares occur in approximate observed intervals, so the peak may fall between sample centers.",
+    "CP calibration is fixed on the original clean calibration set; coverage under shift is empirical.",
+    "Random-review control is analytic expected error at same overall decision fraction, not a trained comparator.",
+    "CNN accuracy equals CNN singleton_accuracy; CNN prediction-set coverage is not reported."
+  ],
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "torch": "2.14.1+cpu",
+    "lightkurve": "2.6.0",
+    "sklearn": "1.9.1"
+  }
+}
