@@ -1,0 +1,18 @@
+{
+  "seed": 20261202,
+  "alpha": 0.1,
+  "repeats": 50,
+  "sigmas": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "clean_threshold": 0.688296377658844,
+  "n_calibration": 20,
+  "n_test": 30,
+  "noise": "independent additive Gaussian on 500-point normalized curves",
+  "setup": "Frozen CNN; compare fixed original clean threshold against new threshold calibrated on independently noised calibration examples at matching test noise level; test labels never used for calibration"
+}
