@@ -4,6 +4,8 @@ import numpy as np
 import pandas as pd
 import lightkurve as lk
 
+from flare_noise import inject_stellar_flare
+
 
 RAW_DIR = "data/raw"
 METADATA_FILE = "data/metadata/koi_targets.csv"
@@ -220,5 +222,34 @@ def process_target(
     fixed = convert_to_fixed_length(
         folded
     )
+
+    return fixed
+
+def process_target_with_flare(kepoi_name, period, epoch, rng=None, amplitude=0.005, rise_time=0.01, decay_time=0.05):
+    safe_name = kepoi_name.replace(".", "_")
+
+    target_folder = os.path.join(RAW_DIR, safe_name)
+
+    if not os.path.isdir(target_folder):
+        return None
+
+    lightcurves = load_target_lightcurves(target_folder)
+
+    if len(lightcurves) == 0:
+        return None
+
+    # Apply exactly the same cleaning as the original pipeline.
+    stitched = clean_and_stitch(lightcurves)
+
+    if stitched is None:
+        return None
+
+    # Inject the flare after cleaning, so outlier removal
+    # cannot immediately eliminate the synthetic flare.
+    stitched = inject_stellar_flare(stitched, amplitude=amplitude, rise_time=rise_time, decay_time=decay_time, rng=rng)
+
+    folded = fold_lightcurve(stitched, period, epoch)
+
+    fixed = convert_to_fixed_length(folded)
 
     return fixed
